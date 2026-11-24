@@ -1,0 +1,32 @@
+# The Uzbek language pack of Notiq
+
+This repository is the Uzbek language pack (data only) as Notiq TTS uses it:
+
+- the sources of the pack (`*.foma`), taken at commit `d3861db` of
+  [RHVoice/Uzbek-src](https://github.com/RHVoice/Uzbek-src) (developed by Non-Routine LLC by order and at the expense of
+  the Center of Blind Youth of Tashkent), with our edits on top (the commit after `d3861db`);
+- the compiled pack in `data/languages/Uzbek`: the compiled pack of
+  [RHVoice/Uzbek](https://github.com/RHVoice/Uzbek) at commit `b72b4c5`, with five transducers made again from the
+  edited sources (`g2p`, `lseq`, `numbers`, `spell`, `tok`) and our user dictionary
+  (`data/languages/Uzbek/userdict/src/dict.txt`).
+
+The pack and our edits are under the license of the original pack: GNU LGPL 2.1 or later (`LICENSE.md`).
+
+## What we changed
+
+In the rules (`g2p.foma`, `lseq.foma`, `numbers.foma`, `spell.foma`, `tok.foma`), every change with a comment saying
+what it fixes:
+
+- the front and the back i: next to ng, the ordinal -inchi, next to m and n, next to the deep consonants q, gh, x,
+  before y and in the syllable before a front i + y;
+- letter names: a consonant with the back i after it, a vowel letter by its own long sound;
+- numbers with a decimal point;
+- the tokenizer.
+
+In the dictionary: words that the rules read wrong (the front and the back i of loanwords, `Rossiya`, `progress`,
+`portfel` with a, the abbreviations `mln`, `mlrd`, `trln`).
+
+## Build
+
+`tools/build.sh` makes the five transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
+`tools/att2bin.py` writes the binary transducer format. The other files of the compiled pack are kept as they are.
