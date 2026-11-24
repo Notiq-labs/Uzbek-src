@@ -109,7 +109,9 @@ define tagNumberTypes
 define tagCascade [  
 	[%,|%.] @->  [hndths dp] || wnum  _ Digit Digit .#. ,,    # place decimal point after whole numbers
 	[%,|%.] @->  [tenths dp] || wnum  _ Digit .#.  ,, 
-	[%,|%.] @-> ...  dp || wnum  _ Digit^>2 .#. ]    
+	%, @->  [thndths dp] || wnum  _ Digit Digit Digit .#. ,,    # 1,125: bir butun mingdan bir yuz yigirma besh
+	[%,|%.] @-> ...  dp || wnum  _ Digit^>3 .#. ]    
+   .o. [ %0+ @-> 0 || dp _ NZDigit ] .o. [ %0+ @-> %0 || dp _ .#. ]  # 4,09: to'rt butun yuzdan to'qqiz (the zeros of the fraction are not read)
    .o. [ [%.]:0  -> || _ ?* wnum ]  #  get rid of the thousands dividers
   .o. [ Digit -> ... dec  || dp Digit* _ .#. ]  # mark decimal
   .o. [ dec -> wnum || dp NZDigit Digit^<3 _ .#. ]  # See (1) below, "Un-Decimalize"
@@ -172,15 +174,16 @@ define Translate [
  Teen [teen:0] -> || _ ,, 
  Ten [ten:0] -> || _ ,, 
 	Unit [hnd:yuz] -> || _  wnum ,, 
-	Unit [hnd:yuzi] -> || _ \wnum  ,, 
+	Unit [hnd:yuz] -> || _ \wnum  ,, 
 	and:0 ->   || _ ,, 
 	tenths -> ["butun" "o'ndan"]  || _  ,, 
 	hndths ->  ["butun" "yuzdan"]  || _  ,, 
+	thndths ->  ["butun" "mingdan"]  || _  ,, 
 	%, @->  ["o'nlik" "vergul"]  || _ ?+ .#. ,, 
 	%. ->  ["kasr" "nuqtazi"] || _ ?+ .#.  
  ]
  .o. [ 
-  bir:0 -> || .#. _ yuz ,,
+  bir:0 -> || [.#. | "mingdan" dp*] _ yuz ,,   # yuz, not bir yuz: at the start, and after the point (1,154: bir butun mingdan yuz ellik to'rt)
 	[thn:ming | mln:million | bln:milliard | tln:trillion] -> || _    ,, 
 	[thns:ming | mlns:million | blns:milliard | tlns:trillion] ->  || _  
 	]; 

@@ -57,6 +57,10 @@ BackToFrontI -> || _ "/k" ;
 define IYRule 
 BackToFrontI -> || _ "/y" ; 
 
+# An i in the syllable before a front i + y becomes front as well: qadimiy, diniy, ilmiy (but qadim keeps the back i). 
+define IYHarmonyRule 
+BackToFrontI -> || _ Consonant+ ["/i0" | "/ii0"] "/y" ; 
+
 define SameConsonantsRule 
 BackToFrontI -> || 
 "/b" _ "/b", 
@@ -84,8 +88,25 @@ BackToFrontI -> ||
 "/y" _ "/y", 
 "/zh" _ "/zh" ; 
 
+# ng is one phoneme and pulls a neighbouring i to the front, on either side (yangi, ko'ring, bobongiz, mening). 
 define IngRule 
-BackToFrontI -> || _ "/ng" ; 
+BackToFrontI -> || _ "/ng" , "/ng" _ ; 
+
+# The ordinal suffix -inchi: the first i is front, the second one is back (birinchi, ikkinchi). 
+define InchiRule 
+BackToFrontI -> || _ "/n" "/ch" "/i?" ; 
+
+# A non-initial i next to m or n is back. Word-initial i, i next to ng, -inchi, i before y and the Arabic pattern of TaMaRule (taxmin, taqdim) are settled before this rule. 
+define MNRule 
+["/i?" : "/iy0"] -> || ["/m" | "/n"] _ , _ ["/m" | "/n"] ; 
+
+# A non-initial i next to the deep consonants q, gh, x is back as well (qirq, oxir, miqdor), with the same precedence. 
+# Arabic words with a long i between two q keep the front i (daqiqa, haqiqat, tadqiqot); so does the pattern of TaMaRule (tasdiq, tanqid). 
+define QQRule 
+BackToFrontI -> || "/q" _ "/q" ; 
+
+define DeepRule 
+["/i?" : "/iy0"] -> || ["/q" | "/gh" | "/xh"] _ , _ ["/q" | "/gh" | "/xh"] ; 
 
 define HRule 
 BackToFrontI -> || 
@@ -94,7 +115,8 @@ BackToFrontI -> ||
 
 define TaMaRule 
 BackToFrontI -> 
-|| .#. ["/t" | "/m"] "/a0" Consonant Consonant _ Consonant ; 
+|| .#. ["/t" | "/m"] "/a0" Consonant Consonant _ Consonant , 
+   .#. "/t" "/aa0" Consonant _ Consonant ; 
 
 define GinaRule 
 BackToFrontI -> || 
@@ -106,13 +128,18 @@ BackToFrontI -> ||
 
 define IRules 
 InitialIRule 
+.o. IngRule 
+.o. InchiRule 
+.o. IYRule  
+.o. IYHarmonyRule 
+.o. TaMaRule  
+.o. MNRule 
+.o. QQRule 
+.o. DeepRule 
 .o. IWithVowelRule 
 .o.  IKRule 
-.o. IngRule 
-.o. IYRule  
 .o. HRule 
 .o. SameConsonantsRule 
-.o. TaMaRule  
 .o. GinaRule  
 .o. YigRule  
 .o. DefaultIRule ; 

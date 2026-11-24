@@ -43,6 +43,12 @@ define tagLetterSequence tagAs(LetterSequence, lseq, (?* \Grapheme), (\Grapheme 
 
 define tagNumber tagAs(Number, num, [0 | [?* \Digit]], [0 | [\Digit ?*]]) ; 
 
+# A decimal fraction is one number: "1,8" is read "bir butun o'ndan sakkiz" (numbers.foma), not "bir" and "sakkiz".
+# Up to three digits after the comma; a list "1,2,3" (a comma or point and a digit before or after) stays as it is.
+define Separator [%, | %.] ; 
+define DecimalNumber [Number | %0] %, Digit^{1,3} ; 
+define tagDecimal tagAs(DecimalNumber, num, [0 | [?* \[Digit | Separator]]], [0 | [\[Digit | Separator] ?*] | [Separator [0 | [\Digit ?*]]]]) ; 
+
 define tagOrdNumber 
 tagAs(OrdNumber, num, [[\[Letter | Digit]]*], [(tok) Letter ?*]) ; 
 
@@ -59,6 +65,7 @@ define tokenize
 Input 
 .o. tagLetterSequence 
 .o. tagWord 
+.o. tagDecimal 
 .o. tagZeros 
 .o. tagOrdNumber 
 .o. tagNumber  

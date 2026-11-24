@@ -18,13 +18,23 @@ source phonemes.foma
 
 define XEConsonant Consonant - ["/gs"] ; 
 
-define insertE 
-XEConsonant -> ... "/e0", 
-EXConsonant -> "/e0" ... ; 
+# A consonant letter is named with the back i after it: bi, di, ki. 
+define insertI 
+XEConsonant -> ... "/iy0" ; 
+
+# A vowel letter is named by its own long sound: aa, oo, ii, ee, uu. 
+define doubleVowel 
+"/a0" -> "/a0" "/a0", 
+"/e0" -> "/e0" "/e0", 
+"/oa0" -> "/oa0" "/oa0", 
+"/ou0" -> "/ou0" "/ou0", 
+"/u0" -> "/u0" "/u0", 
+["/i?" | "/i0"] -> "/i0" "/i0" ; 
 define Rules 
 [g2pMap @->] 
 .o. [["/g?": "/gj" | "/k?": "/kj"] ->] 
-.o. insertE ; 
+.o. doubleVowel 
+.o. insertI ; 
 
 regex Rules ; 
 

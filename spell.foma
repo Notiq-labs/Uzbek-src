@@ -55,54 +55,78 @@ define Symbol
 %` : [gravis] | 
 %‘ : [chap apostrof] ; 
 
-define VowelName vLetter .o. [downcase ->] ; 
+# A vowel letter is named by its own long sound: aa, oo, ii, ee, uu. The iotated Cyrillic letters keep the y once. 
+define lcVowelName 
+[a: "aa"] | 
+[e: "ee"] | 
+[i: "ii"] | 
+[o: "oo"] | 
+[u: "uu"] | 
+[ö: "öö"] | 
+[а: "аа"] | 
+[э: "ээ"] | 
+[и: "ии"] | 
+[ы: "ыы"] | 
+[о: "оо"] | 
+[ў: "ўў"] | 
+[у: "уу"] | 
+[я: "яа"] | 
+[е: "еэ"] | 
+[ё: "ёо"] | 
+[ю: "юу"] ; 
 
+define VowelName 
+vLetter .o. 
+[downcase ->] .o. 
+[lcVowelName -> ] ; 
+
+# A consonant letter is named with the back i after it: bi, di, ki (the ^ blocks the rules that would make the i front). 
 define lcConsonantName 
-[b: "be"] | 
-[p: "pe"] | 
-[v: "ve"] | 
-[w: "we"] | 
-[g: "ge"] | 
-[d: "de"] | 
-[j: "je"] | 
-[z: "ze"] | 
-[k: "ke"] | 
-[l: "le"] | 
-[m: "me"] | 
-[n: "ne"] | 
-[r: "re"] | 
-[s: "se"] | 
-[t: "te"] | 
-[f: "fe"] | 
-[h: "he"] | 
-[q: "qe"] | 
-[x: "xe"] | 
-[y: "ye"] | 
-[c: "ce"] | 
-[б: "бe"] | 
-[п: "пe"] | 
-[в: "вe"] | 
-[г: "гe"] | 
-[[ғ | ğ]: "ғe"] | 
-[д: "дe"] | 
-[ж: "жe"] | 
-[з: "зe"] | 
-[к: "кe"] | 
-[л: "лe"] | 
-[м: "мe"] | 
-[н: "нe"] | 
-[р: "рe"] | 
-[с: "сe"] | 
-[т: "тe"] | 
-[ф: "фe"] | 
-[ҳ: "ҳe"] | 
-[қ: "қe"] | 
-[х: "хe"] | 
-[й: "йe"] | 
-[ц: "цe"] | 
-[[ч | ç]: "чe"] | 
-[ш: "шe"] | 
-[[щ | ş]: "щe"] ; 
+[b: "bi^"] | 
+[p: "pi^"] | 
+[v: "vi^"] | 
+[w: "wi^"] | 
+[g: "gi^"] | 
+[d: "di^"] | 
+[j: "ji^"] | 
+[z: "zi^"] | 
+[k: "ki^"] | 
+[l: "li^"] | 
+[m: "mi^"] | 
+[n: "ni^"] | 
+[r: "ri^"] | 
+[s: "si^"] | 
+[t: "ti^"] | 
+[f: "fi^"] | 
+[h: "hi^"] | 
+[q: "qi^"] | 
+[x: "xi^"] | 
+[y: "yi^"] | 
+[c: "ci^"] | 
+[б: "би^"] | 
+[п: "пи^"] | 
+[в: "ви^"] | 
+[г: "ги^"] | 
+[[ғ | ğ]: "ғи^"] | 
+[д: "ди^"] | 
+[ж: "жи^"] | 
+[з: "зи^"] | 
+[к: "ки^"] | 
+[л: "ли^"] | 
+[м: "ми^"] | 
+[н: "ни^"] | 
+[р: "ри^"] | 
+[с: "си^"] | 
+[т: "ти^"] | 
+[ф: "фи^"] | 
+[ҳ: "ҳи^"] | 
+[қ: "қи^"] | 
+[х: "хи^"] | 
+[й: "йи^"] | 
+[ц: "ци^"] | 
+[[ч | ç]: "чи^"] | 
+[ш: "ши^"] | 
+[[щ | ş]: "щи^"] ; 
 
 define ConsonantName 
 cLetter .o. 
