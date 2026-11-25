@@ -1,6 +1,7 @@
-# The Uzbek language pack of Notiq
+# The RHVoice Uzbek language pack with the changes of Notiq
 
-This repository is the Uzbek language pack (data only) as Notiq TTS uses it:
+The Uzbek language pack is a work of the RHVoice project. This repository holds it as Notiq TTS uses it, built again
+with our changes; it is not a pack of our own:
 
 - the sources of the pack (`*.foma`), taken at commit `d3861db` of
   [RHVoice/Uzbek-src](https://github.com/RHVoice/Uzbek-src) (developed by Non-Routine LLC by order and at the expense of
