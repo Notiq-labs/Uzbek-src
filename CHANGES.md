@@ -27,6 +27,10 @@ what it fixes:
 In the dictionary: words that the rules read wrong (the front and the back i of loanwords, `Rossiya`, `progress`,
 `portfel` with a, the abbreviations `mln`, `mlrd`, `trln`).
 
+Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i is read ts and a soft d is read dz
+(`prezident`, `statistika`, `profilaktika`, `direktor`, `telefon`), as speakers of Uzbek say them; a hard one stays
+(`internet`, `model`). Which t and d are soft is taken from the reading of the word in Russian. Native words are not touched.
+
 ## Build
 
 `tools/build.sh` makes the five transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
