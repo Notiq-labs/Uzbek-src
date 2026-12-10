@@ -5,7 +5,7 @@
 # Needs foma and Python 3.
 set -e
 cd "$(dirname "$0")/.."
-for name in g2p lseq numbers spell tok; do
+for name in g2p gpos lseq numbers spell tok; do
   foma -q -e "source $name.foma" -e "write att $name.att" -s >/dev/null
   python3 tools/att2bin.py "$name.att" "data/languages/Uzbek/$name.fst"
   rm -f "$name.att"

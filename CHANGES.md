@@ -8,7 +8,7 @@ with our changes; it is not a pack of our own:
   the Center of Blind Youth of Tashkent), with our edits on top (the commit after `d3861db`);
 - the compiled pack in `data/languages/Uzbek`: the compiled pack of
   [RHVoice/Uzbek-bin](https://github.com/RHVoice/Uzbek-bin) at commit `b72b4c5`, with five transducers made again from the
-  edited sources (`g2p`, `lseq`, `numbers`, `spell`, `tok`) and our user dictionary
+  edited sources (`g2p`, `gpos`, `lseq`, `numbers`, `spell`, `tok`) and our user dictionary
   (`data/languages/Uzbek/userdict/src/dict.txt`).
 
 The pack and our edits are under the license of the original pack: GNU LGPL 2.1 or later (`LICENSE.md`).
@@ -27,11 +27,18 @@ what it fixes:
 In the dictionary: words that the rules read wrong (the front and the back i of loanwords, `Rossiya`, `progress`,
 `portfel` with a, the abbreviations `mln`, `mlrd`, `trln`).
 
+Parts of speech (`gpos.foma`): the original marks every word as a content word. Now 102 function words carry their
+part: conjunctions (`va`, `ham`, `hamda`, `yoki`, `lekin`, `chunki`, `yaʼni`, `shuningdek`…), postpositions (`bilan`,
+`uchun`, `kabi`, `haqida`, `boʻyicha`, `koʻra`, `tomonidan`, `davomida`…), particles (`faqat`, `hatto`, `esa`, `deb`,
+`emas`…) and modal words (`albatta`, `ehtimol`, `kerak`, `lozim`, `mumkin`…), as the Tatar pack does it (tags `conj`,
+`post`, `part`, `mod`); each word in Latin with every apostrophe sign and in Cyrillic. The voices see the part of speech of
+a word and of its neighbours.
+
 Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i is read ts and a soft d is read dz
 (`prezident`, `statistika`, `profilaktika`, `direktor`, `telefon`), as speakers of Uzbek say them; a hard one stays
 (`internet`, `model`). Which t and d are soft is taken from the reading of the word in Russian. Native words are not touched.
 
 ## Build
 
-`tools/build.sh` makes the five transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
+`tools/build.sh` makes the six transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
 `tools/att2bin.py` writes the binary transducer format. The other files of the compiled pack are kept as they are.

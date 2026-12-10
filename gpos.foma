@@ -13,4 +13,119 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-regex ? -> content ; 
+define Conjunction va | ва |
+ham | ҳам |
+hamda | ҳамда |
+yoki | ёки |
+yoxud | ёхуд |
+yo | ё |
+ammo | аммо |
+lekin | лекин |
+biroq | бироқ |
+balki | балки |
+chunki | чунки |
+agar | агар |
+agarda | агарда |
+garchi | гарчи |
+garchand | гарчанд |
+toki | токи |
+ya%'ni | ya%’ni | ya%‘ni | ya%`ni | yaʼni | yaʻni | яъни | я%'ни | я%’ни | я%‘ни | я%`ни | яʼни | яʻни | яни |
+go%'yo | go%’yo | go%‘yo | go%`yo | goʼyo | goʻyo | гўё |
+go%'yoki | go%’yoki | go%‘yoki | go%`yoki | goʼyoki | goʻyoki | гўёки |
+demak | демак |
+na | на |
+goh | гоҳ |
+xoh | хоҳ |
+basharti | башарти |
+mabodo | мабодо |
+holbuki | ҳолбуки |
+vaholanki | ваҳоланки |
+zero | зеро |
+negaki | негаки |
+shuningdek | шунингдек ;
+
+define Postposition bilan | билан |
+uchun | учун |
+kabi | каби |
+singari | сингари |
+sari | сари |
+qadar | қадар |
+sayin | сайин |
+orqali | орқали |
+tomon | томон |
+haqida | ҳақида |
+to%'g%'risida | to%’g%’risida | to%‘g%‘risida | to%`g%`risida | toʼgʼrisida | toʻgʻrisida | тўғрисида |
+bo%'yicha | bo%’yicha | bo%‘yicha | bo%`yicha | boʼyicha | boʻyicha | бўйича |
+ko%'ra | ko%’ra | ko%‘ra | ko%`ra | koʼra | koʻra | кўра |
+keyin | кейин |
+so%'ng | so%’ng | so%‘ng | so%`ng | soʼng | soʻng | сўнг |
+oldin | олдин |
+beri | бери |
+tashqari | ташқари |
+qaramay | қарамай |
+qarshi | қарши |
+yarasha | яраша |
+binoan | биноан |
+muvofiq | мувофиқ |
+tufayli | туфайли |
+sababli | сабабли |
+ichida | ичида |
+ustida | устида |
+ostida | остида |
+orasida | орасида |
+oldida | олдида |
+ortida | ортида |
+yonida | ёнида |
+tomonidan | томонидан |
+davomida | давомида |
+mobaynida | мобайнида |
+chog%'ida | chog%’ida | chog%‘ida | chog%`ida | chogʼida | chogʻida | чоғида |
+paytida | пайтида |
+vaqtida | вақтида |
+bo%'ylab | bo%’ylab | bo%‘ylab | bo%`ylab | boʼylab | boʻylab | бўйлаб |
+ila | ила |
+haqda | ҳақда |
+asosida | асосида |
+yuzasidan | юзасидан |
+nisbatan | нисбатан |
+maqsadida | мақсадида ;
+
+define Particle faqat | фақат |
+hatto | ҳатто |
+xuddi | худди |
+axir | ахир |
+nahotki | наҳотки |
+naqadar | нақадар |
+qani | қани |
+mana | мана |
+ana | ана |
+hech | ҳеч |
+esa | эса |
+shunchaki | шунчаки |
+yolg%'iz | yolg%’iz | yolg%‘iz | yolg%`iz | yolgʼiz | yolgʻiz | ёлғиз |
+deb | деб |
+emas | эмас ;
+
+define ModalWord albatta | албатта |
+ehtimol | эҳтимол |
+shubhasiz | шубҳасиз |
+chamasi | чамаси |
+aftidan | афтидан |
+darhaqiqat | дарҳақиқат |
+haqiqatan | ҳақиқатан |
+shekilli | шекилли |
+kerak | керак |
+lozim | лозим |
+zarur | зарур |
+mumkin | мумкин ;
+
+define FunctionWord Conjunction | Postposition | Particle | ModalWord ;
+
+define FunctionWordMapping [[? & Conjunction] : conj] .P.
+[[? & Postposition] : post] .P.
+[[? & Particle] : part] .P.
+[[? & ModalWord] : mod] ;
+
+define WordMapping FunctionWordMapping .P. [\FunctionWord : content] ;
+
+regex WordMapping -> ;
