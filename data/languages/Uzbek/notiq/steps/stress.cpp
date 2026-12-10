@@ -49,7 +49,7 @@ struct BySuffix : nta_step::Step {
   std::vector<std::pair<std::vector<std::string>, bool> > strip;
   long long minv = 1;
   std::map<char32_t, std::string> spelling;
-  std::map<std::string, long long> stems;
+  std::map<std::string, long long> stems, words;
   std::vector<std::string> name_endings;
   std::set<std::string> name_after;
   double lengthen_stem = 1.0;
@@ -86,6 +86,13 @@ struct BySuffix : nta_step::Step {
         }
       }
     if (const Arg v = a.find("lengthen")) { lengthen_stem = v.num(); if (lengthen_stem < 1.0 || lengthen_stem > 3.0) throw std::runtime_error("stress_by_suffix: lengthen is from 1 to 3"); }
+    if (const Arg v = a.find("words"))
+      for (size_t i = 0; i < v.size(); ++i) {
+        if (v.note(i)) continue;
+        const long long n = static_cast<long long>(v.item(i).num());
+        if (n < 1) throw std::runtime_error("stress_by_suffix: a word's syllable counts from 1: " + v.key(i));
+        words[plain(v.key(i))] = n;
+      }
     if (const Arg v = a.find("stems"))
       for (size_t i = 0; i < v.size(); ++i) {
         if (v.note(i)) continue;
@@ -95,6 +102,11 @@ struct BySuffix : nta_step::Step {
       }
   }
 
+  static std::string plain(const std::string& s) {                 // every apostrophe sign as one, for the words list
+    std::string o;
+    for (char32_t c : nta_step::decode(s)) o += (c == U'\u02BB' || c == U'\u02BC' || c == U'\u2018' || c == U'\u2019' || c == U'`') ? std::string("'") : one(c);
+    return o;
+  }
   long long count(const std::string& s) const { long long n = 0; for (char32_t c : nta_step::decode(s)) if (vowels.count(c)) ++n; return n; }
   static bool ends_with(const std::string& s, const std::string& e) { return s.size() >= e.size() && s.compare(s.size() - e.size(), e.size(), e) == 0; }
 
@@ -115,6 +127,7 @@ struct BySuffix : nta_step::Step {
           continue;
         } }
       long long idx, stem_syl = 0; std::size_t stem_len = 0;
+      { auto wd = words.find(plain(nm)); if (wd != words.end() && wd->second <= n) { idx = wd->second - 1; for (long long i = 0; i < n; ++i) syls[static_cast<std::size_t>(i)].set("stress", i == idx ? "1" : "0"); prev_syl = syls[static_cast<std::size_t>(idx)]; continue; } }   // the whole word as the speakers say it
       for (const auto& s : stems)                                    // the longest stem the word begins with
         if (s.first.size() > stem_len && nm.compare(0, s.first.size(), s.first) == 0) { stem_len = s.first.size(); stem_syl = s.second; }
       if (stem_syl == 0 && !name_endings.empty() && n >= 2) {      // a name (capitalised): the syllable before the ending
