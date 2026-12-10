@@ -109,6 +109,11 @@ struct BySuffix : nta_step::Step {
       for (char32_t c : nta_step::decode(written)) { auto it = spelling.find(c); if (it != spelling.end()) nm += it->second; else nm += one(c); }
       const std::string before = prev_nm; const Item before_syl = prev_syl; prev_nm = nm; prev_syl = Item();
       const long long n = static_cast<long long>(syls.size());
+      { std::string sp; const Item wt = w.as("TokStructure");                // a stress the text marks (k+itob) or the dictionary gives: kept as it is
+        if (w.get("stress_pattern", sp) || (wt && wt.parent() && wt.parent().get("stress_pattern", sp))) {
+          for (long long i = 0; i < n; ++i) if (syls[static_cast<std::size_t>(i)].eval("stress", "0") == "1") prev_syl = syls[static_cast<std::size_t>(i)];
+          continue;
+        } }
       long long idx, stem_syl = 0; std::size_t stem_len = 0;
       for (const auto& s : stems)                                    // the longest stem the word begins with
         if (s.first.size() > stem_len && nm.compare(0, s.first.size(), s.first) == 0) { stem_len = s.first.size(); stem_syl = s.second; }

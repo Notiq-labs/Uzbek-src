@@ -34,6 +34,11 @@ part: conjunctions (`va`, `ham`, `hamda`, `yoki`, `lekin`, `chunki`, `yaʼni`, `
 `post`, `part`, `mod`); each word in Latin with every apostrophe sign and in Cyrillic. The voices see the part of speech of
 a word and of its neighbours.
 
+Stress marked in the text (`notiq/pipeline.json`: `"stress_marks": true`; `notiq/steps/stress.cpp`): with the setting
+`stress_marker` (for example `+`), a marker before a vowel letter makes that syllable the stressed one (`k+itob`,
+`maʼl+umot`, `Қ+орақалпоғистон`); the stress rule of the pack keeps such a stress, and a stress given by the dictionary,
+as it is. Without the setting the text is read as before.
+
 Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i is read ts and a soft d is read dz
 (`prezident`, `statistika`, `profilaktika`, `direktor`, `telefon`), as speakers of Uzbek say them; a hard one stays
 (`internet`, `model`). Which t and d are soft is taken from the reading of the word in Russian. Native words are not touched.
