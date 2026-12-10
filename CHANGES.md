@@ -49,3 +49,4 @@ Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i
 `tools/att2bin.py` writes the binary transducer format. The other files of the compiled pack are kept as they are.
 
 - Stress: a dictionary of whole words (stress_by_suffix.words), 1319 words as live speakers lengthen them; checked before stems and endings.
+- Labels: the type of the sentence (utt_type: s, q for ?, e for !) printed where the labels had an empty place.

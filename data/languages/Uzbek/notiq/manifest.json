@@ -1,7 +1,7 @@
 {
  "bases": [
   {
-   "label": "notiq-language-uzbek-stress-words",
+   "label": "notiq-language-uzbek-utt-type",
    "files": {
     "downcase.fst": "6b061a39b5c41c7e1e1ef2b6f705b1b8b276c043ff14bfee3e06c16e852a3978",
     "emoji.fst": "ed9d9d22c31392c3774a71d1f3508be8be8319eb556af9d1a05cd5cae398b423",
@@ -9,7 +9,7 @@
     "gpos.fst": "8b88df1f99f96fcbb9d2d5971e04e9a94fe9e71309cd2727d26ea5db013e00c6",
     "graph.txt": "251ca7fff7a4897bc4a7797e06a27b64137c3a8c2ba15027a546c4396e44f780",
     "key.fst": "11f18cf11d3ba3ba2884d3df483d91a6d30f03d96512a940fa543edd9315a852",
-    "labelling.xml": "84dc673308cc030a1afa6d2c2b76aa86e5e9b60271bf1452763585e6475f7d40",
+    "labelling.xml": "f1c0dac3b1ad9920bf400e9124177bfe0407a116c187f4b6f1e28c8d97838802",
     "language.conf": "cd3bd96b249b820cfb6e7ba96f1a02c6866cdaee1edd615256c206ac7094b73f",
     "language.info": "42fc2c17f00213674055cf3f77b5a784ab97217044c29eb5acd8172cf9499573",
     "locale.info": "0e6a4623512a2999ff2624d6c0430f69a0c39c68adf2f3c7be38510080a81074",
