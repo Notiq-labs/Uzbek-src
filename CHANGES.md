@@ -39,6 +39,16 @@ Stress marked in the text (`notiq/pipeline.json`: `"stress_marks": true`; `notiq
 `maʼl+umot`, `Қ+орақалпоғистон`); the stress rule of the pack keeps such a stress, and a stress given by the dictionary,
 as it is. Without the setting the text is read as before.
 
+Stress dictionary (`notiq/pipeline.json`: `stress_by_suffix.words`): 1319 whole words stressed as live speakers stress them,
+checked before the stems and the endings.
+
+The front i of the adjective suffix -li at the end of a word (`mazali`, `kuchli`, `chiroyli`: `g2p.foma`, rule `LiRule`), as live
+speakers say it; the possessive of a stem in -l (`qoʻli`, `yoʻli`, `kanali`), names in -ali, -quli, -oʻgʻli, short words (`yili`,
+`tili`, `ahli`) and a few others (`mayli`, `sababli`, `tufayli`, `deyarli`) keep the back i (the dictionary).
+
+Labels (`labelling.xml`): the type of the sentence (`utt_type`: `s` a statement, `q` a question, `e` an exclamation) in the place
+the labels had empty.
+
 Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i is read ts and a soft d is read dz
 (`prezident`, `statistika`, `profilaktika`, `direktor`, `telefon`), as speakers of Uzbek say them; a hard one stays
 (`internet`, `model`). Which t and d are soft is taken from the reading of the word in Russian. Native words are not touched.
@@ -48,5 +58,3 @@ Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i
 `tools/build.sh` makes the six transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
 `tools/att2bin.py` writes the binary transducer format. The other files of the compiled pack are kept as they are.
 
-- Stress: a dictionary of whole words (stress_by_suffix.words), 1319 words as live speakers lengthen them; checked before stems and endings.
-- Labels: the type of the sentence (utt_type: s, q for ?, e for !) printed where the labels had an empty place.
