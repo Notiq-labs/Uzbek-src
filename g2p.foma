@@ -126,6 +126,12 @@ define YigRule
 BackToFrontI -> || 
 "/y" _ "/g" ; 
 
+# The adjective suffix -li at the end of a word has the front i (maza-li, kuch-li, chiroy-li): heard so by the live speakers (67 %). The
+# possessive -i of a stem in -l (qo'l-i, yo'l-i, kanal-i), names in -ali, -quli, -o'g'li and a few words heard back (mayli, sababli,
+# tufayli, deyarli) are marked back in userdict/src/dict.txt. The back i next to m, n, q, gh, x is settled before this rule.
+define LiRule 
+BackToFrontI -> || "/l" _ .#. ; 
+
 define IRules 
 InitialIRule 
 .o. IngRule 
@@ -138,6 +144,7 @@ InitialIRule
 .o. DeepRule 
 .o. IWithVowelRule 
 .o.  IKRule 
+.o. LiRule 
 .o. HRule 
 .o. SameConsonantsRule 
 .o. GinaRule  
