@@ -28,7 +28,7 @@ tools/engine-test.sh           # end-to-end test through RHVoice (tests/engine.c
 Copyright (C) 2023 Non-Routine LLC (the pack). Copyright (C) 2026 Abdulaziz Salimov (the changes listed in `CHANGES.md`).
 
 This code is licensed under LGPL version 2.1 or later (`LICENSE.md`).
-`tools/att2bin.py` is a modified copy of RHVoice `src/scripts/general/att2bin`, GPL 3.
+`tools/att2bin.py` is our own writer of the binary transducer format, under the same license.
 
 ## The description for Notiq TTS
 
@@ -47,5 +47,5 @@ The arguments of the steps, as the description writes them:
 
 ## For training voices
 
-`data/languages/Uzbek/notiq/phones.toml` is the table of the pack's phones in the symbols the networks of Notiq TTS share between
+`notiq/phones.toml` of Uzbek-bin is the table of the pack's phones in the symbols the networks of Notiq TTS share between
 languages; `notiq/samples.txt` holds the sentences a newly made voice is checked on. RHVoice does not read the folder `notiq/`.
