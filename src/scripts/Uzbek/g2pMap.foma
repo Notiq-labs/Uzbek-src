@@ -44,6 +44,8 @@ gJ: "/j" |
 [m|м]: "/m" | 
 [n|н]: "/n" | 
 [{ng}|{нг}]: "/ng" | 
+# n before the letter g with its sign (ng' in yong'oq, boshlang'ich) is n and the sound of that letter, not the sound of ng.
+[n g gGOMod]: ["/n" "/gh"] | 
 [r|р]: "/r" | 
 [s|с]: "/s" | 
 [t|т]: "/t" | 

@@ -16,13 +16,15 @@
 source g2pMap.foma
 source fricativeJWords.foma
 source phonemes.foma
+source lexicon.foma
 
 define specialSymbol "~" | "^" ; 
 
 define Word [lGrapheme | specialSymbol]+ ; 
 
 define markYVowelLetters 
-[..] -> "_y" || .#. | vLetter _ е , _ [ё|ю|я] ; 
+# The Cyrillic е is ye at the beginning of a word, after a vowel and after the signs ъ and ь (съезд, объект, премьер).
+[..] -> "_y" || .#. | vLetter | ъ | ь _ е , _ [ё|ю|я] ; 
 
 define insertFricativeJMark [\gJ]* gJ [0:"_zh"] ?* ; 
 define markFricativeJGrapheme 
@@ -154,14 +156,36 @@ InitialIRule
 define MarkJFromDict 
 "~" -> "_zh" || gJ _ ; 
 
-define g2pRules 
+# From letters to sounds, before the rules of the i: the marks of the lexicon and of the dictionary (~ ^) are read here.
+define toSounds 
 Word 
 .o. MarkJFromDict 
 .o. markFricativeJGrapheme 
 .o. markYVowelLetters 
 .o. mapGraphemes 
 .o. CleanupSpecialSymbols 
-.o. checkGlottalStops  
+.o. checkGlottalStops ; 
+
+# The lexicon (lexicon.foma, made from src/lexicon/lexicon.txt): the words the rules cannot guess. An entry is written once,
+# in any script. Here every entry, and every word that is read, is brought to one spelling by its sounds: the canonical
+# spelling, Latin letters (c only in ch) with the straight apostrophe and the marks i~ i^ j~, one spelling for one row of sounds. In that
+# spelling an entry is matched as the user dictionary matched it: a whole word, or a beginning of a word (the longest one).
+# So an entry holds for Latin with any apostrophe sign, for Cyrillic and for the alphabet of 2026 alike.
+# A whole word wins over a beginning; a word no entry matches passes unchanged.
+define CanonLetter a | b | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | x | y | z | %' ; 
+define Canon [CanonLetter | {ch} | "~" | "^"]* ; 
+define canonToSounds Canon .o. MarkJFromDict .o. mapGraphemes .o. [Phoneme | "/gs"]* ; 
+define soundsToCanon canonToSounds.i ; 
+define lettersToCanon toSounds .o. soundsToCanon ; 
+define LexWholeCanon lettersToCanon.i .o. LexWholeLetters .o. lettersToCanon ; 
+define LexBeginCanon lettersToCanon.i .o. LexBeginLetters .o. lettersToCanon ; 
+define LexWhole soundsToCanon .o. LexWholeCanon .o. canonToSounds .o. checkGlottalStops ; 
+define LexBegin soundsToCanon .o. [LexBeginCanon.u Canon] .o. [LexBeginCanon @-> || .#. _ ] .o. canonToSounds .o. checkGlottalStops ; 
+define Lexicon LexWhole .P. LexBegin .P. ?* ; 
+
+define g2pRules 
+toSounds 
+.o. Lexicon 
 .o. IRules ; 
 
 regex g2pRules ; 

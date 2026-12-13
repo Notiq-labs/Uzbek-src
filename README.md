@@ -20,6 +20,7 @@ Requirements: `foma`, Python 3; for the test, an RHVoice installation (it is not
 
 ```
 tools/build.sh                 # the six transducers that have sources here -> ../Uzbek-bin
+tools/check-lexicon.py         # every word of src/lexicon/lexicon.txt gets exactly one reading
 tools/engine-test.sh           # end-to-end test through RHVoice (tests/engine.cases)
 ```
 

@@ -11,6 +11,7 @@ src="$here/src/scripts/Uzbek"
 out="${UZBEK_BIN:-$here/../Uzbek-bin}"
 bld="$here/build"
 mkdir -p "$out" "$bld"
+python3 "$here/tools/gen-lexicon.py" >/dev/null   # lexicon.foma
 fsts=(g2p gpos lseq numbers spell tok)
 [ $# -gt 0 ] && fsts=("$@")
 for n in "${fsts[@]}"; do
