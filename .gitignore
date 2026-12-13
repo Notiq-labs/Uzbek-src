@@ -1,1 +1,2 @@
-data/languages/*/notiq/lib/
+build/
+__pycache__/

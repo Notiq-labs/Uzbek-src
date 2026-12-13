@@ -1,0 +1,60 @@
+# text<TAB>expected (RHVoice-transcribe-sentences -s, "pau" removed). Each group names the rule it guards.
+# The expected column is the reading of the pack at the time the table was written: the table guards against a change nobody meant.
+
+# the front and the back i next to ng, m and n (g2p.foma)
+ming	m i ng
+singil	s i ng i l
+mingta	m i ng t a
+nima	n iy m a
+bilim	b iy l iy m
+# the back i next to the deep consonants q, gh, x
+qishloq	q iy sh l oa q
+gʻisht	gh iy sh t
+xizmat	xh iy z m a t
+qiz	q iy z
+# the ordinal -inchi
+beshinchi	b e sh i n ch iy
+5-sinf	b e sh i n ch iy s iy n f
+# i before y and in the syllable before a front i + y
+kiyim	k i y iy m
+jiyan	j i y a n
+# the front i of the adjective suffix -li at the end of a word (rule LiRule)
+mazali	m a z a l i
+kuchli	k u ch l i
+chiroyli	ch iy r oa y l i
+# the possessive of a stem in -l and the short words CHANGES.md names (the dictionary)
+qoʻli	q ou l i
+yoʻli	y ou l i
+yili	y iy l iy
+tili	t iy l iy
+ahli	a h l iy
+mayli	m a y l iy
+# Russian loanwords: a soft t before e and i, a soft d
+prezident	p r e z iy d z e n t
+statistika	s t a ts i s ts i k a
+direktor	d z i r e k t oa r
+telefon	ts e l e f oa n
+internet	i n t e r n e t
+model	m oa d e l
+# words of the dictionary
+Rossiya	r a s s i y a
+progress	p r a g r e s s
+portfel	p a r t f e l
+# numbers: cardinals, a decimal point, abbreviations of large numbers
+125	y u z y i g iy r m a b e sh
+3,5	u ch b u t u n ou n d a n b e sh
+2 mln	i k k iy m i l l i oa n
+7 mlrd	y e t t iy m i l l i a r d
+# letter names (spell.foma)
+SSSR	s iy s iy s iy r iy
+AQSH	a q sh
+# the Cyrillic script
+Ўзбекистон	ou z b e k iy s t oa n
+қишлоқ	q iy sh l oa q
+# the apostrophe signs
+maʼlumot	m a l u m oa t
+ma'lumot	m a l u m oa t
+oʻzbek	ou z b e k
+o'zbek	ou z b e k
+# a sentence
+Bugun havo ochiq, biz bogʻga boramiz.	b u g u n h a v oa oa ch iy q b iy z b oa gh g a b oa r a m iy z

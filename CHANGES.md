@@ -6,10 +6,10 @@ with our changes; it is not a pack of our own:
 - the sources of the pack (`*.foma`), taken at commit `d3861db` of
   [RHVoice/Uzbek-src](https://github.com/RHVoice/Uzbek-src) (developed by Non-Routine LLC by order and at the expense of
   the Center of Blind Youth of Tashkent), with our edits on top (the commit after `d3861db`);
-- the compiled pack in `data/languages/Uzbek`: the compiled pack of
+- the compiled pack, kept in the repository [Uzbek-bin](https://github.com/Notiq-labs/Uzbek-bin): the compiled pack of
   [RHVoice/Uzbek-bin](https://github.com/RHVoice/Uzbek-bin) at commit `b72b4c5`, with five transducers made again from the
   edited sources (`g2p`, `gpos`, `lseq`, `numbers`, `spell`, `tok`) and our user dictionary
-  (`data/languages/Uzbek/userdict/src/dict.txt`).
+  (`userdict/src/dict.txt` of Uzbek-bin).
 
 The pack and our edits are under the license of the original pack: GNU LGPL 2.1 or later (`LICENSE.md`).
 
@@ -55,6 +55,7 @@ Russian loanwords (337 stems, in Latin and in Cyrillic): a soft t before e and i
 
 ## Build
 
-`tools/build.sh` makes the six transducers from the sources into `data/languages/Uzbek` (needs foma and Python 3);
+`tools/build.sh` makes the six transducers from the sources (`src/scripts/Uzbek`) into a checkout of Uzbek-bin next to this
+repository (needs foma and Python 3);
 `tools/att2bin.py` writes the binary transducer format. The other files of the compiled pack are kept as they are.
 
