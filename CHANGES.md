@@ -44,7 +44,9 @@ checked before the stems and the endings.
 
 The front i of the adjective suffix -li at the end of a word (`mazali`, `kuchli`, `chiroyli`: `g2p.foma`, rule `LiRule`), as live
 speakers say it; the possessive of a stem in -l (`qoʻli`, `yoʻli`, `kanali`), names in -ali, -quli, -oʻgʻli, short words (`yili`,
-`tili`, `ahli`) and a few others (`mayli`, `sababli`, `tufayli`, `deyarli`) keep the back i (the dictionary).
+`tili`, `ahli`) and a few others (`mayli`, `sababli`, `tufayli`, `deyarli`) keep the back i (the dictionary). The dictionary holds these
+words with every apostrophe sign (`qo'li`, `qoʻli`, `qo‘li`) and in Cyrillic (`қўли`, `йўли`, `йили`): before 2026-12-14 only the
+spelling with the straight apostrophe was there, and the other spellings were read with the front i.
 
 Labels (`labelling.xml`): the type of the sentence (`utt_type`: `s` a statement, `q` a question, `e` an exclamation) in the place
 the labels had empty.
